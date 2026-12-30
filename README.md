@@ -43,44 +43,6 @@
 
 ---
 
-### 🏗️ System Component Diagrams
-
-#### 1. SDRK — Edge, Proxy & Photobooth 2K Architecture *(Private)*
-```mermaid
-flowchart LR
-    Client["Mobile / Web Client"] --> Pages["Cloudflare Pages (Portal & CDN)"]
-    Client --> DoH["Pages Function (/dns-query DoH)"]
-    Client --> Worker["Cloudflare Workers (AI Filter, Proxy & Bot)"]
-    Worker --> Render["Render / VPS (Docker + FastAPI Photobooth 2K)"]
-```
-
-#### 2. warehouse_manager (WMS) — Modular Monolith
-```mermaid
-flowchart LR
-    Web["React + Ant Design (LAN HTTPS)"] --> API["NestJS + Fastify (/api/v1)"]
-    API --> PG["PostgreSQL 17 (Docker)"]
-    API --> Redis["Redis Cache / Test"]
-```
-
-#### 3. Homestay — 5-Layer Spring Boot Architecture
-```mermaid
-flowchart LR
-    UI["Web UI & Selenium E2E"] --> Ctrl["Controller Layer"]
-    Ctrl --> Svc["Service Layer"]
-    Svc --> Repo["Repository Layer"]
-    Repo --> MySQL["MySQL 8.0"]
-```
-
-#### 4. server-vincent-oci-oracle — Cloud Automation
-```mermaid
-flowchart LR
-    TG["Telegram Bot"] --> CF["Cloudflare Worker + KV (Webhook & Cron)"]
-    CF --> GHA["GitHub Actions (github_runner.py)"]
-    GHA --> OCI["Oracle Cloud API (LaunchInstance + UFW/Fail2ban)"]
-```
-
----
-
 ### 📊 GitHub Activity
 
 <div align="center">
