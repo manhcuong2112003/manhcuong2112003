@@ -35,11 +35,49 @@
 
 | Project | Description | Tech |
 | :--- | :--- | :--- |
-| [**warehouse_manager**](https://github.com/manhcuong2112003/warehouse_manager) | Hệ thống quản lý kho (WMS), hỗ trợ QR code và báo cáo tồn nguyên liệu | `TypeScript` `Docker` |
-| [**Homestay**](https://github.com/manhcuong2112003/Homestay) | Ứng dụng đặt phòng Homestay kèm bộ kiểm thử tự động Selenium E2E | `Java` `Maven` `SQL` `Python` |
-| [**Vincenttrick**](https://github.com/manhcuong2112003/Vincenttrick) | Công cụ & cấu hình chạy trên Cloudflare Workers kết hợp script đồng bộ tự động | `JavaScript` `Cloudflare Workers` `Python` |
-| [**server-vincent-oci-oracle**](https://github.com/manhcuong2112003/server-vincent-oci-oracle) | Tự động hóa quản lý server OCI kết hợp Cloudflare Worker | `Python` `Cloudflare` |
+| **SDRK** *(Private)* | Hệ thống Portal CDN, DoH Sinkhole, AI Filter Proxy/Bot & Photobooth 2K Server | `Cloudflare Workers/Pages` `FastAPI` `Docker` |
+| [**warehouse_manager**](https://github.com/manhcuong2112003/warehouse_manager) | Hệ thống quản lý kho (WMS), hỗ trợ QR code và báo cáo tồn nguyên liệu | `NestJS` `Fastify` `PostgreSQL 17` `Redis` `Docker` |
+| [**Homestay**](https://github.com/manhcuong2112003/Homestay) | Ứng dụng đặt phòng Homestay kiến trúc 5 tầng kèm kiểm thử tự động Selenium E2E | `Java 17` `Spring Boot` `MySQL 8` `Python` |
+| [**server-vincent-oci-oracle**](https://github.com/manhcuong2112003/server-vincent-oci-oracle) | Hệ thống tự động săn & bảo mật VPS Oracle Cloud qua Telegram & Cron | `Python` `Cloudflare Workers` `GitHub Actions` |
 | [**raycing-2d**](https://github.com/manhcuong2112003/raycing-2d) | Dự án game đua xe 2D | `Python` |
+
+---
+
+### 🏗️ System Component Diagrams
+
+#### 1. SDRK — Edge, Proxy & Photobooth 2K Architecture *(Private)*
+```mermaid
+flowchart LR
+    Client["Mobile / Web Client"] --> Pages["Cloudflare Pages (Portal & CDN)"]
+    Client --> DoH["Pages Function (/dns-query DoH)"]
+    Client --> Worker["Cloudflare Workers (AI Filter, Proxy & Bot)"]
+    Worker --> Render["Render / VPS (Docker + FastAPI Photobooth 2K)"]
+```
+
+#### 2. warehouse_manager (WMS) — Modular Monolith
+```mermaid
+flowchart LR
+    Web["React + Ant Design (LAN HTTPS)"] --> API["NestJS + Fastify (/api/v1)"]
+    API --> PG["PostgreSQL 17 (Docker)"]
+    API --> Redis["Redis Cache / Test"]
+```
+
+#### 3. Homestay — 5-Layer Spring Boot Architecture
+```mermaid
+flowchart LR
+    UI["Web UI & Selenium E2E"] --> Ctrl["Controller Layer"]
+    Ctrl --> Svc["Service Layer"]
+    Svc --> Repo["Repository Layer"]
+    Repo --> MySQL["MySQL 8.0"]
+```
+
+#### 4. server-vincent-oci-oracle — Cloud Automation
+```mermaid
+flowchart LR
+    TG["Telegram Bot"] --> CF["Cloudflare Worker + KV (Webhook & Cron)"]
+    CF --> GHA["GitHub Actions (github_runner.py)"]
+    GHA --> OCI["Oracle Cloud API (LaunchInstance + UFW/Fail2ban)"]
+```
 
 ---
 
